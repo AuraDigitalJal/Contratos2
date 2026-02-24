@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Arts | Sistema de Contratos</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<!-- PDF.js (para leer contratos en PDF y meterlos a tu agenda)
+     Nota: usamos una versión 3.x porque incluye pdf.min.js (no módulo) y es compatible con este tipo de proyecto. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <h1>Sistema de Contratos</h1>
+  <p class="sub">Genera PDF con folio, cláusulas y firma.</p>
+</header>
+
+<div class="shell">
+  <div class="card">
+
+    <div class="row">
+      <div class="col">
+        <label>Tipo de evento</label>
+        <select id="tipoEvento" onchange="cargarPaquete()">
+          <option value="BODA">Boda</option>
+          <option value="XV">XV Años</option>
+          <option value="BAUTIZO">Bautizo</option>
+          <option value="SESION">Sesión casual</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Folio</label>
+        <input id="folio" type="text" readonly>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Nombre del contratante</label>
+        <input id="nombre" type="text">
+      </div>
+      <div class="col">
+        <label>Teléfono</label>
+        <input id="telefono" type="tel">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Fecha del evento</label>
+        <input id="fecha" type="date">
+      </div>
+      <div class="col">
+        <label>Lugar del evento</label>
+        <input id="lugar" type="text">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Hora misa</label>
+        <input id="horaMisa" type="time">
+      </div>
+      <div class="col">
+        <label>Hora recepción</label>
+        <input id="horaRecepcion" type="time">
+      </div>
+    </div>
+
+    <label>Paquete / Servicios incluidos (editable)</label>
+    <textarea id="paquete"></textarea>
+
+    <div class="row">
+      <div class="col">
+        <label>Precio</label>
+        <input id="precio" type="number">
+      </div>
+      <div class="col">
+        <label>Anticipo</label>
+        <input id="anticipo" type="number">
+      </div>
+    </div>
+
+    <button class="primary" onclick="generarPDF()">Generar PDF</button>
+    <p class="note">Si no descarga, abre en <b>Chrome</b> y revisa que tengas internet (CDN).</p>
+
+    <div class="section">
+      <h2>Agenda</h2>
+      <div class="actions">
+        <button class="secondary" type="button" onclick="generarAgendaPDF()">Generar agenda (PDF)</button>
+        <button class="secondary" type="button" onclick="exportarAgendaCSV()">Exportar agenda (CSV)</button>
+        <button class="danger" type="button" onclick="limpiarContratosGuardados()">Limpiar contratos guardados</button>
+      </div>
+      <p class="note">La agenda se genera a partir de los contratos guardados en este navegador.</p>
+    </div>
+
+    <div class="section">
+      <h2>Cargar contrato anterior</h2>
+      <div class="row">
+        <div class="col">
+          <label>Contratos guardados</label>
+          <select id="contratosSelect"></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" onclick="cargarContratoSeleccionado()">Cargar al formulario</button>
+        <button class="secondary" type="button" onclick="guardarContratoManual()">Guardar contrato (sin PDF)</button>
+        <button class="danger" type="button" onclick="eliminarContratoSeleccionado()">Eliminar seleccionado</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Subir contrato en PDF (para cargarlo y meterlo a la agenda)</h2>
+      <p class="note">Funciona cuando el PDF tiene <b>texto seleccionable</b> (no escaneado como imagen).</p>
+      <div class="row">
+        <div class="col">
+          <label>Selecciona tu contrato en PDF</label>
+          <input id="pdfContratoInput" type="file" accept="application/pdf" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" onclick="cargarContratoDesdePDF()">Leer PDF y cargar</button>
+      </div>
+      <p id="pdfStatus" class="note"></p>
+    </div>
+
+
+  </div>
+
+  <p class="hint">Campos vacíos se guardan como <b>N/A</b>.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
